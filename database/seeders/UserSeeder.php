@@ -14,16 +14,18 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::create([
+            'role' => 'ho',
             'name' => 'Head Office',
             'email' => 'ho@email.com',
-            'role' => 'ho',
+            'email_verified_at' => now(),
             'password' => bcrypt('123123'),
         ]);
 
         User::create([
+            'role' => 'outlet',
             'name' => 'Outlet',
             'email' => 'outlet@email.com',
-            'role' => 'outlet',
+            'email_verified_at' => now(),
             'password' => bcrypt('123123'),
         ]);
     }
