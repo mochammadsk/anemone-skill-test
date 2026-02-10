@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('outlet_id')->constrained('users')->cascadeOnDelete();
             $table->unsignedBigInteger('total_price')->default(0);
-            $table->enum('status', ['pending', 'paid', 'shipped'])->default('pending');
+            $table->enum('status', ['pending', 'completed'])->default('pending');
             $table->timestamps();
         });
     }
