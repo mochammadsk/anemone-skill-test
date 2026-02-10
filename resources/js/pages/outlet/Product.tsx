@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { getProducts, type Product } from '@/api/product';
 import Loading from '@/components/Loading';
 import Pagination from '@/components/Pagination';
-import ProductCard from '@/components/ProductCard';
+import ProductCard from '@/pages/outlet/components/ProductCard';
+
 import { useIsMobile } from '@/hooks/useIsMobile';
 import PageLayout from '@/layouts';
 
