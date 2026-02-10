@@ -11,7 +11,7 @@ export type Product = {
 
 export type ProductIndexResponse = {
     success: boolean;
-    data: Product[];
+    data: LaravelPagination<Product>;
 };
 
 export type ProductStorePayload = {
