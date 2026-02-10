@@ -99,7 +99,16 @@ export default function HoOrdersPage() {
                                                 <div className="text-sm font-bold text-gray-900">Order #{order.id}</div>
 
                                                 <div className="mt-1 text-xs text-gray-500">
-                                                    {order.created_at ? new Date(order.created_at).toLocaleString('id-ID') : '-'}
+                                                    {order.created_at
+                                                        ? new Date(order.created_at).toLocaleDateString('id-ID', {
+                                                              day: 'numeric',
+                                                              month: 'long',
+                                                              year: 'numeric',
+                                                              hour: 'numeric',
+                                                              minute: 'numeric',
+                                                              second: 'numeric',
+                                                          })
+                                                        : '-'}
                                                 </div>
 
                                                 <div className="mt-2 text-xs text-gray-700">

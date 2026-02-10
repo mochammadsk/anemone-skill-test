@@ -11,15 +11,10 @@ import PageLayout from '@/layouts';
 export default function HoProductManagementPage() {
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
-
     const [error, setError] = useState('');
-
     const [page, setPage] = useState(1);
     const [lastPage, setLastPage] = useState(1);
-
     const perPage = 10;
-
-    // form
     const [name, setName] = useState('');
     const [price, setPrice] = useState<number>(0);
     const [stock, setStock] = useState<number>(0);
@@ -49,17 +44,15 @@ export default function HoProductManagementPage() {
         e.preventDefault();
 
         if (!name.trim()) {
-            toast.error('Name wajib diisi');
+            toast.error('Name is required');
             return;
         }
-
         if (price < 0) {
-            toast.error('Price tidak boleh minus');
+            toast.error('Price must be greater than 0');
             return;
         }
-
         if (stock < 0) {
-            toast.error('Stock tidak boleh minus');
+            toast.error('Stock must be greater than 0');
             return;
         }
 
@@ -177,7 +170,7 @@ export default function HoProductManagementPage() {
                                                     <div className="text-gray-900">{p.name}</div>
                                                 </td>
 
-                                                <td className="px-5 py-4 text-gray-900">Rp {Number(p.price).toLocaleString('id-ID')}</td>
+                                                <td className="px-5 py-4 text-gray-900">Rp. {Number(p.price).toLocaleString('id-ID')}</td>
 
                                                 <td className="px-5 py-4">
                                                     <span
@@ -190,7 +183,13 @@ export default function HoProductManagementPage() {
                                                 </td>
 
                                                 <td className="px-5 py-4 text-gray-600">
-                                                    {p.created_at ? new Date(p.created_at).toLocaleDateString('id-ID') : '-'}
+                                                    {p.created_at
+                                                        ? new Date(p.created_at).toLocaleDateString('id-ID', {
+                                                              day: 'numeric',
+                                                              month: 'long',
+                                                              year: 'numeric',
+                                                          })
+                                                        : '-'}
                                                 </td>
                                             </tr>
                                         ))}

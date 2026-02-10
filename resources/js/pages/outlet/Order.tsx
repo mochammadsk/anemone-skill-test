@@ -44,7 +44,7 @@ export default function OrdersPage() {
                 <div>
                     <div className="mb-4">
                         <h1 className="text-xl font-bold text-gray-900">Orders</h1>
-                        <p className="text-sm text-gray-500">Your order history</p>
+                        <p className="text-sm text-gray-500">Order history</p>
                     </div>
 
                     {error && (
@@ -64,7 +64,16 @@ export default function OrdersPage() {
                                         <div>
                                             <div className="text-sm font-bold text-gray-900">Order #{order.id}</div>
                                             <div className="mt-1 text-xs text-gray-500">
-                                                {order.created_at ? new Date(order.created_at).toLocaleString('id-ID') : '-'}
+                                                {order.created_at
+                                                    ? new Date(order.created_at).toLocaleDateString('id-ID', {
+                                                          day: 'numeric',
+                                                          month: 'long',
+                                                          year: 'numeric',
+                                                          hour: 'numeric',
+                                                          minute: 'numeric',
+                                                          second: 'numeric',
+                                                      })
+                                                    : '-'}
                                             </div>
 
                                             {order.outlet && (

@@ -47,7 +47,7 @@ export default function ProductPage() {
                 <div>
                     <div className="mb-4">
                         <h1 className="text-xl font-bold text-gray-900">Products</h1>
-                        <p className="text-sm text-gray-500">Showing {perPage} items per page</p>
+                        <p className="text-sm text-gray-500">List of products</p>
                     </div>
                     {loading ? (
                         <Loading />

@@ -1,4 +1,4 @@
-import { LayoutDashboard, LogOut, Package, ShoppingCart } from 'lucide-react';
+import { BookText, LayoutDashboard, LogOut, Package, ShoppingCart } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 type SidebarProps = {
@@ -47,8 +47,9 @@ export default function Sidebar({ user, open = false, onClose, onLogout }: Sideb
                 {/* Sidebar wrapper */}
                 <div className="flex h-full flex-col">
                     {/* Logo */}
-                    <div className="flex h-16 items-center border-b border-gray-200 px-5">
-                        <p className="text-sm font-bold text-gray-900">Anemone</p>
+                    <div className="flex h-16 items-center gap-2 border-b border-gray-200 px-5">
+                        <BookText className="h-6 w-6" />
+                        <p className="text-md font-bold text-gray-900">ANEMONE</p>
                     </div>
 
                     {/* Menu (scrollable) */}

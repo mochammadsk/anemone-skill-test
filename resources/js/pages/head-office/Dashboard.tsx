@@ -41,8 +41,8 @@ export default function Dashboard() {
             {() => (
                 <div>
                     <div className="mb-4">
-                        <h1 className="text-xl font-bold text-gray-900">Dashboard HO</h1>
-                        <p className="text-sm text-gray-500">Summary semua order outlet</p>
+                        <h1 className="text-xl font-bold text-gray-900">Dashboard</h1>
+                        <p className="text-sm text-gray-500">Summary orders</p>
                     </div>
 
                     {error && (
