@@ -1,11 +1,12 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 
 import HeadOfficeOrder from '@/pages/head-office/Order';
+import HeadOfficeProduct from '@/pages/head-office/Product';
 import Login from '@/pages/login';
 import OutletOrder from '@/pages/outlet/Order';
-import Product from '@/pages/outlet/Product';
+import OutletProduct from '@/pages/outlet/Product';
 
-import DashboardHo from '@/pages/head-office/Dashboard';
+import Dashboard from '@/pages/head-office/Dashboard';
 import '../css/app.css';
 
 export default function App() {
@@ -15,13 +16,14 @@ export default function App() {
 
             {/* Head Office */}
             <Route path="/head-office">
-                <Route path="dashboard" element={<DashboardHo />} />
+                <Route path="dashboard" element={<Dashboard />} />
+                <Route path="products" element={<HeadOfficeProduct />} />
                 <Route path="orders" element={<HeadOfficeOrder />} />
             </Route>
 
             {/* Outlet */}
             <Route path="/outlet">
-                <Route path="products" element={<Product />} />
+                <Route path="products" element={<OutletProduct />} />
                 <Route path="orders" element={<OutletOrder />} />
             </Route>
 
