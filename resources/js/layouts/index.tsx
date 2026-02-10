@@ -1,5 +1,6 @@
 import { router } from '@inertiajs/react';
 import React, { useEffect, useState } from 'react';
+import { ToastContainer } from 'react-toastify';
 
 import { logout, me, type User } from '@/api/auth';
 import Loading from '@/components/Loading';
@@ -41,6 +42,8 @@ export default function PageLayout({ title, children }: { title: string; childre
                     <Loading />
                 </div>
             )}
+
+            <ToastContainer position="top-right" autoClose={2500} hideProgressBar={false} newestOnTop closeOnClick pauseOnHover draggable />
 
             {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
