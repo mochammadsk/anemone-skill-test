@@ -2,7 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 
 import HeadOfficeOrder from '@/pages/head-office/Order';
 import HeadOfficeProduct from '@/pages/head-office/Product';
-import Login from '@/pages/login';
+import Login from '@/pages/Login';
 import OutletOrder from '@/pages/outlet/Order';
 import OutletProduct from '@/pages/outlet/Product';
 
