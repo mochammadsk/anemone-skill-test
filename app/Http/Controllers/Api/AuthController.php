@@ -21,7 +21,7 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'data' => $result,
-        ]);
+        ], 200);
     }
 
     public function me(Request $request)
@@ -30,13 +30,13 @@ class AuthController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unauthorized',
-            ]);
+            ], 401);
         }
 
         return response()->json([
             'success' => true,
             'data' => $request->user(),
-        ]);
+        ], 200);
     }
 
     public function logout(Request $request)
@@ -46,6 +46,6 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Logout success',
-        ]);
+        ], 200);
     }
 }

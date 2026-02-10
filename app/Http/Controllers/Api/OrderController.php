@@ -20,7 +20,7 @@ class OrderController extends Controller
         return response()->json([
             'success' => true,
             'data' => $orders,
-        ]);
+        ], 200);
     }
 
     public function store(Request $request)
@@ -51,7 +51,7 @@ class OrderController extends Controller
         if ($user->role !== 'Head Office') {
             return response()->json([
                 'success' => false,
-                'message' => 'Only Head Office can update status',
+                'message' => 'Unauthorized',
             ], 403);
         }
 
@@ -67,6 +67,6 @@ class OrderController extends Controller
             'success' => true,
             'message' => 'Order status updated',
             'data' => $order,
-        ]);
+        ], 200);
     }
 }
