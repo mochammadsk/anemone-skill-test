@@ -4,7 +4,7 @@ import { getOrders, type Order } from '@/api/order';
 import Loading from '@/components/Loading';
 import Pagination from '@/components/Pagination';
 
-import StatusBadge from '@/pages/outlet/components/StatusBadge';
+import OrderStatusBadge from '@/components/OrderStatusBadge';
 
 import PageLayout from '@/layouts';
 
@@ -75,7 +75,7 @@ export default function OrdersPage() {
                                         </div>
 
                                         <div className="flex flex-col items-end gap-2">
-                                            <StatusBadge status={order.status} />
+                                            <OrderStatusBadge status={order.status} />
 
                                             <div className="text-base font-extrabold text-gray-900">
                                                 Rp {Number(order.total_price).toLocaleString('id-ID')}
