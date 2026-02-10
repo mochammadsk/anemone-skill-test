@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function AuthLayout({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
     return (
         <div className="flex min-h-screen items-center bg-gray-50 px-4 py-10">
