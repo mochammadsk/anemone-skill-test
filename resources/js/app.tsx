@@ -1,19 +1,33 @@
-import { createInertiaApp } from '@inertiajs/react';
-import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
-import { createRoot } from 'react-dom/client';
+import { Navigate, Route, Routes } from 'react-router-dom';
+
+import HeadOfficeOrder from '@/pages/head-office/Order';
+import HeadOfficeProduct from '@/pages/head-office/Product';
+import Login from '@/pages/Login';
+import OutletOrder from '@/pages/outlet/Order';
+import OutletProduct from '@/pages/outlet/Product';
+
+import Dashboard from '@/pages/head-office/Dashboard';
 import '../css/app.css';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+export default function App() {
+    return (
+        <Routes>
+            <Route path="/login" element={<Login />} />
 
-createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
-    resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')),
-    setup({ el, App, props }) {
-        const root = createRoot(el);
+            {/* Head Office */}
+            <Route path="/head-office">
+                <Route path="dashboard" element={<Dashboard />} />
+                <Route path="products" element={<HeadOfficeProduct />} />
+                <Route path="orders" element={<HeadOfficeOrder />} />
+            </Route>
 
-        root.render(<App {...props} />);
-    },
-    progress: {
-        color: '#4B5563',
-    },
-});
+            {/* Outlet */}
+            <Route path="/outlet">
+                <Route path="products" element={<OutletProduct />} />
+                <Route path="orders" element={<OutletOrder />} />
+            </Route>
+
+            <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+    );
+}
