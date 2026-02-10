@@ -70,6 +70,12 @@ export type OrderIndexResponse = {
     data: LaravelPagination<Order>;
 };
 
+export type UpdateOrderStatusResponse = {
+    success: boolean;
+    message: string;
+    data: Order;
+};
+
 export async function getOrders(page = 1, perPage = 10) {
     return apiFetch<OrderIndexResponse>(`/orders?page=${page}&per_page=${perPage}`, { method: 'GET' });
 }
@@ -78,5 +84,12 @@ export async function createOrder(payload: CreateOrderPayload) {
     return apiFetch<CreateOrderResponse>('/orders', {
         method: 'POST',
         body: JSON.stringify(payload),
+    });
+}
+
+export async function updateOrderStatus(orderId: number, status: string) {
+    return apiFetch<UpdateOrderStatusResponse>(`/orders/${orderId}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
     });
 }

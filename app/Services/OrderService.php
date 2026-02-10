@@ -86,4 +86,23 @@ class OrderService
             return $order;
         });
     }
+
+    public function updateStatus(int $orderId, string $status): Order
+    {
+        $allowed = ['pending', 'completed'];
+
+        if (!in_array($status, $allowed, true)) {
+            throw ValidationException::withMessages([
+                'status' => ['Invalid status.'],
+            ]);
+        }
+
+        $order = Order::findOrFail($orderId);
+
+        $order->update([
+            'status' => $status,
+        ]);
+
+        return $order;
+    }
 }

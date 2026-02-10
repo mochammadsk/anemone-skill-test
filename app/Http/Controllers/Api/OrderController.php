@@ -48,22 +48,20 @@ class OrderController extends Controller
     {
         $user = $request->user();
 
-        if ($user->role !== 'ho') {
+        if ($user->role !== 'Head Office') {
             return response()->json([
                 'success' => false,
-                'message' => 'Only HO can update status',
+                'message' => 'Only Head Office can update status',
             ], 403);
         }
 
-        $request->validate([
-            'status' => ['required', 'in:pending,paid,shipped'],
+        $validated = $request->validate([
+            'status' => ['required', 'in:pending,completed'],
         ]);
 
-        $order = Order::findOrFail($id);
+        $order = $this->orderService->updateStatus((int) $id, $validated['status']);
 
-        $order->update([
-            'status' => $request->status,
-        ]);
+        $order->load(['outlet:id,name,email,role', 'items.product:id,name']);
 
         return response()->json([
             'success' => true,
