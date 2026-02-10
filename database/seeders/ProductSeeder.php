@@ -39,6 +39,31 @@ class ProductSeeder extends Seeder
                 'price' => 5000,
                 'stock' => 500,
             ],
+            [
+                'name' => 'Penggaris',
+                'price' => 3000,
+                'stock' => 500,
+            ],
+            [
+                'name' => 'Buku Sains',
+                'price' => 100000,
+                'stock' => 10,
+            ],
+            [
+                'name' => 'Buku Biologi',
+                'price' => 100000,
+                'stock' => 10,
+            ],
+            [
+                'name' => 'Buku Geografi',
+                'price' => 100000,
+                'stock' => 10,
+            ],
+            [
+                'name' => 'Buku Sejarah',
+                'price' => 100000,
+                'stock' => 10,
+            ],
         ];
 
         foreach ($products as $product) {
